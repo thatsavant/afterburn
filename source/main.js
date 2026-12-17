@@ -1029,7 +1029,8 @@ while(acc>=dt&&mode==='run'){
 let prev=s.phase;simulate();if(s.burn)s.used=true
 
 if(!free&&s.phase===0&&!s.v&&history.length>120&&!history[history.length-120].v)history.splice(-120,100)
-if(!free&&(!s.hold||s.hold<2.2))history.push({...s})
+// Limit idle footage at the lip, but always keep the drop and landing.
+if(!free&&(s.phase!==1||s.hold<2.2))history.push({...s})
 acc-=dt}
 if(mode==='run'){pose(s,false);hud();audio(s)}}
 else if(mode==='replay'){
