@@ -1,0 +1,3 @@
+public/index.html -text
+source/main.js -text
+source/template.html -text
